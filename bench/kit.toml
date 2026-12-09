@@ -1,0 +1,20 @@
+# The module kit's view of sqlx_mysql: benched under neoc against a loopback server that speaks MySQL's wire protocol
+# (bench/server.py). Paths are relative to this file.
+
+[module]
+name = "sqlx_mysql"    # the require and grant name
+path = ".."            # its cargo project
+
+[bench]                 # bench.lua, 8 trials (the kit's defaults)
+max_ratio = 1.5         # fail: more than 50% slower than the reference
+warn_ratio = 1.1        # warn: more than 10% slower
+# The neoc side starts the loopback server from the script (bench/workloads.lua's `start`), so it is granted @lute/process.
+allow = ["@lute/process"]
+
+# The reference is a real MySQL client, lua-resty-mysql, as the kit's image ships it with its OpenResty (the kit image's
+# tag, ghcr.io/flying-dice/neoc-module-kit:0.3.0, is its pin), run as published in a real OpenResty (`resty`) against the
+# same loopback server: bench.lua says how and what work is the same. No Lute reference: Lute has no MySQL client, and
+# a hand-written one would be a client of this bench's own, not a reference.
+[[reference]]
+name = "lua-resty-mysql"
+kind = "openresty"
