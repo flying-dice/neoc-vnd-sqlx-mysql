@@ -2,13 +2,13 @@
     "attempt": 1, 
     "jobs": {
         "one NeoC version": "success", 
-        "kit (linux/arm64)": "failure", 
         "kit (linux/amd64)": "failure", 
-        "spec (aarch64-apple-darwin)": "success", 
-        "spec (x86_64-apple-darwin)": "success"
+        "kit (linux/arm64)": "failure", 
+        "spec (x86_64-apple-darwin)": "success", 
+        "spec (aarch64-apple-darwin)": "success"
     }, 
-    "commit": "26d6ca7664ab0c700b891b8c571b7db44448cd8e", 
-    "run_number": 4, 
+    "commit": "0c08239693cdeee70790a61c100153d38906aaf9", 
+    "run_number": 5, 
     "platforms": {
         "arm64": {
             "coverage": {
@@ -22,13 +22,13 @@
                 }
             }, 
             "timings": {
-                "query_one": 50.6645, 
-                "query_large": 1929.8405, 
-                "execute_insert": 49.329499999999996, 
-                "query_small": 72.58749999999999, 
-                "open_close": 151.487
+                "query_one": 166.045, 
+                "open_close": 527.2379999999999, 
+                "query_large": 2716.372, 
+                "execute_insert": 155.4405, 
+                "query_small": 211.78199999999998
             }, 
-            "fingerprint": "cdc894788fa63582d4f16f611df8b6dbc631dc8dc5993fd07fb7881ce52b8b98"
+            "fingerprint": "e7774ad000dc5d6072a7cd601e39a66f3ac1ae0b20436c98f68bbb1fc453e98b"
         }, 
         "amd64": {
             "coverage": {
@@ -42,17 +42,17 @@
                 }
             }, 
             "timings": {
-                "query_one": 43.1575, 
-                "query_large": 1760.6865, 
-                "execute_insert": 42.536, 
-                "query_small": 62.608999999999995, 
-                "open_close": 151.141
+                "query_one": 41.976, 
+                "open_close": 139.8565, 
+                "query_large": 1889.017, 
+                "execute_insert": 40.75, 
+                "query_small": 60.9305
             }, 
-            "fingerprint": "cc467c6ce4817f5140503dc78e9378f82ee6dda0f6024a2ad98d738600c3d7d2"
+            "fingerprint": "4ec41a446b18aa3199954e265d3efea6dd72e0d7a2518f39ef00435a002448b9"
         }
     }, 
-    "run_id": 48291643096, 
+    "run_id": 48409497381, 
     "status": "failure", 
-    "runtime": "0.3.2", 
-    "date": "2026-12-09T11:27:59Z"
+    "runtime": "0.3.3", 
+    "date": "2026-12-09T21:28:20Z"
 }
