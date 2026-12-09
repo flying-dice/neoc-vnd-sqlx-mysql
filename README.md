@@ -72,7 +72,7 @@ The URL is a standard MySQL URL: `mysql://user:pass@host:3306/dbname`. The decla
 
 ### What differs from the linked `vnd:sqlx_mysql`
 
-- **A call blocks.** A native module cannot yield (v0.3.1 modules have no mlua `async`), so every call, `open` included,
+- **A call blocks.** A native module cannot yield (v0.3.2 modules have no mlua `async`), so every call, `open` included,
   **blocks the script until the server has answered**. sqlx's own limits still apply: connecting and waiting for a free
   connection give up after 30 seconds, and `open` on a port nothing listens on returns its `connect` error after that
   wait. Other coroutines of the script do not run meanwhile, and calls from one script run one after another. The pool
@@ -111,9 +111,9 @@ Nothing is unpacked unless both downloads succeed and `shasum` prints `OK`. Alia
 `.luaurc` (`{ "aliases": { "sqlx_mysql": "./native/sqlx_mysql" } }`), require it as `require("@sqlx_mysql")`, and grant
 it by its library name, in the project's `neoc.json` (`{ "allow": ["sqlx_mysql"] }`) or on the command line:
 `neoc run --allow sqlx_mysql main.luau`. The grant is the library's name, never the alias (`--allow sqlx_mysql`, not
-`--allow @sqlx_mysql`). This is NeoC v0.3.1; its older bare-name lookup (`require("sqlx_mysql")` with `LUA_CPATH`) still
+`--allow @sqlx_mysql`). This is NeoC v0.3.2; its older bare-name lookup (`require("sqlx_mysql")` with `LUA_CPATH`) still
 works there but is deprecated and retired after it. Don't commit `native/`. Native modules aren't supported on Windows.
-[NeoC's native-modules guide for v0.3.1](https://github.com/flying-dice/neoc/blob/v0.3.1/_docs/native-modules/neoc.md)
+[NeoC's native-modules guide for v0.3.2](https://github.com/flying-dice/neoc/blob/v0.3.2/_docs/native-modules/neoc.md)
 has the rest.
 
 **What the grant means.** A native library has the process's full power: a script that holds `sqlx_mysql` can open
@@ -144,7 +144,7 @@ whole crate, and `git show 32cc5ea^:src/lib.rs` is its source before it moved th
 
 ## Releases
 
-`release.yml` (NeoC's reusable `native-module-release.yml` at v0.3.1) builds the library for Linux x86-64 and arm64 and
+`release.yml` (NeoC's reusable `native-module-release.yml` at v0.3.2) builds the library for Linux x86-64 and arm64 and
 macOS arm64 and x86-64, checks each with that NeoC release's `neoc`, packages
 `neoc-sqlx_mysql-<version>-<target>.tar.gz` (the library, `types/sqlx_mysql.d.luau`, `manifest.json`) with its
 `.sha256`, specs each unpacked archive, and on a tag `v<version>` (this crate's `Cargo.toml` version, now `0.1.0`)
@@ -158,11 +158,11 @@ attaches them to the GitHub release.
 
 ## Develop
 
-Every check runs in the neoc module kit, the image of the NeoC version this module builds against (`:0.3.1`), from the
+Every check runs in the neoc module kit, the image of the NeoC version this module builds against (`:0.3.2`), from the
 repository root. It builds what it tests and writes reports to `bench/out/`:
 
 ```sh
-kit() { docker run --rm -v "$PWD:/work" -v neoc-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.1 "$@"; }
+kit() { docker run --rm -v "$PWD:/work" -v neoc-kit-cache:/cache ghcr.io/flying-dice/neoc-module-kit:0.3.2 "$@"; }
 kit doctor --strict             # the pins and the DRY rules, as CI checks them; builds nothing
 kit spec                        # bench, then every feature against the built library
 kit spec --coverage --no-bench  # feature coverage of src/
@@ -235,9 +235,9 @@ stories.
 
 ## NeoC version
 
-This module builds against NeoC v0.3.1, pinned in the places the kit refuses to see differ: `neoc-module` and
-`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.1"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.1`
-with `neoc: 0.3.1`), `release.yml` (`native-module-release.yml@v0.3.1` with `neoc: 0.3.1`) and the kit image (`:0.3.1`).
+This module builds against NeoC v0.3.2, pinned in the places the kit refuses to see differ: `neoc-module` and
+`neoc-module-spec` in `Cargo.toml` (`tag = "v0.3.2"`, locked in `Cargo.lock`), `ci.yml` (`native-module-ci.yml@v0.3.2`
+with `neoc: 0.3.2`), `release.yml` (`native-module-release.yml@v0.3.2` with `neoc: 0.3.2`) and the kit image (`:0.3.2`).
 To move to a newer NeoC, change all of them together, run `cargo update -p neoc-module -p neoc-module-spec`, then
 regenerate the declarations and run every check.
 
