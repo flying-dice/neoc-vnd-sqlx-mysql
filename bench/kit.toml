@@ -12,7 +12,7 @@ warn_ratio = 1.1        # warn: more than 10% slower
 allow = ["@lute/process"]
 
 # The reference is a real MySQL client, lua-resty-mysql, as the kit's image ships it with its OpenResty (the kit image's
-# tag, ghcr.io/flying-dice/neoc-module-kit:0.3.2, is its pin), run as published in a real OpenResty (`resty`) against the
+# tag, ghcr.io/flying-dice/neoc-module-kit:0.3.3, is its pin), run as published in a real OpenResty (`resty`) against the
 # same loopback server: bench.lua says how and what work is the same. No Lute reference: Lute has no MySQL client, and
 # a hand-written one would be a client of this bench's own, not a reference.
 [[reference]]

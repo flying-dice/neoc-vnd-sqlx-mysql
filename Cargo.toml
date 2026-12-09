@@ -21,7 +21,7 @@ module = ["neoc-module/module"]
 
 [dependencies]
 # One pin for NeoC: neoc-module brings mlua and mlua-ir at NeoC's versions, and the Lua-serde bridge.
-neoc-module = { git = "https://github.com/flying-dice/neoc", tag = "v0.3.2" }
+neoc-module = { git = "https://github.com/flying-dice/neoc", tag = "v0.3.3" }
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 # The module runs its queries on a runtime of its own: a native module has no mlua `async` (module mode refuses it) and
@@ -33,7 +33,7 @@ sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio",
 
 [dev-dependencies]
 # The shared spec (World, steps, standard features) at the same NeoC version; it also turns on neoc_module::testing.
-neoc-module-spec = { git = "https://github.com/flying-dice/neoc", tag = "v0.3.2" }
+neoc-module-spec = { git = "https://github.com/flying-dice/neoc", tag = "v0.3.3" }
 cucumber = "0.23"
 gungraun = "=0.20.1"
 serde_json = "1"
