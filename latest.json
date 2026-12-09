@@ -7,8 +7,8 @@
         "spec (aarch64-apple-darwin)": "success", 
         "spec (x86_64-apple-darwin)": "success"
     }, 
-    "commit": "c13adef8da04b6a0cc0b45d699629938398839fe", 
-    "run_number": 3, 
+    "commit": "26d6ca7664ab0c700b891b8c571b7db44448cd8e", 
+    "run_number": 4, 
     "platforms": {
         "arm64": {
             "coverage": {
@@ -22,13 +22,13 @@
                 }
             }, 
             "timings": {
-                "query_one": 166.3205, 
-                "query_large": 2774.1479999999997, 
-                "execute_insert": 157.938, 
-                "query_small": 208.9395, 
-                "open_close": 518.236
+                "query_one": 50.6645, 
+                "query_large": 1929.8405, 
+                "execute_insert": 49.329499999999996, 
+                "query_small": 72.58749999999999, 
+                "open_close": 151.487
             }, 
-            "fingerprint": "18dc933ae7b4ff8c0093a735b8daaafd04a713d362cc7e1f4b2ef7d5c8cd6f87"
+            "fingerprint": "cdc894788fa63582d4f16f611df8b6dbc631dc8dc5993fd07fb7881ce52b8b98"
         }, 
         "amd64": {
             "coverage": {
@@ -42,17 +42,17 @@
                 }
             }, 
             "timings": {
-                "query_one": 44.354499999999994, 
-                "query_large": 1786.5435, 
-                "execute_insert": 42.208, 
-                "query_small": 61.881499999999996, 
-                "open_close": 148.5145
+                "query_one": 43.1575, 
+                "query_large": 1760.6865, 
+                "execute_insert": 42.536, 
+                "query_small": 62.608999999999995, 
+                "open_close": 151.141
             }, 
-            "fingerprint": "38894d297f2fcae91345ac062dd70bacf49ab8dc6a91cb611dd1d76fe26105f6"
+            "fingerprint": "cc467c6ce4817f5140503dc78e9378f82ee6dda0f6024a2ad98d738600c3d7d2"
         }
     }, 
-    "run_id": 48281904680, 
+    "run_id": 48291643096, 
     "status": "failure", 
-    "runtime": "0.3.1", 
-    "date": "2026-12-09T10:30:56Z"
+    "runtime": "0.3.2", 
+    "date": "2026-12-09T11:27:59Z"
 }
